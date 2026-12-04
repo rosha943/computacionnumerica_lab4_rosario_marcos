@@ -1,0 +1,6 @@
+P(48) estimado: 82.9100000000 mm
+Lluvia 23 de junio: 54.6000000000 mm
+Lluvia 24 estimada: 28.3100000000 mm
+Lluvia 24 real: 27.8000000000 mm
+Volumen total: 36145600.0000000075 m3
+Piscinas olímpicas: 14458.2400000000

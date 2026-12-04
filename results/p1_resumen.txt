@@ -1,0 +1,7 @@
+P(48) regresivo: 82.9100000000 mm
+P(48) progresivo: 82.9100000000 mm
+Diferencia dividida de orden 5: 0.0001714678
+Error estimado: 0.5000000000 mm
+Error real firmado: -0.5100000000 mm
+Error absoluto: 0.5100000000 mm
+Error relativo: 0.0061893204

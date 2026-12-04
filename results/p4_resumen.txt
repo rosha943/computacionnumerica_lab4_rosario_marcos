@@ -1,0 +1,7 @@
+Trapecio: 2652.2549280000 Mm3
+Simpson 1/3: 2666.1291840000 Mm3
+Simpson 3/8: 2666.2147920000 Mm3
+Newton-Cotes n=4: 2659.9632768000 Mm3
+Volumen base: 278.0179200000 Mm3
+Exceso Simpson 1/3: 2388.1112640000 Mm3
+Porcentaje de capacidad Colbun: 154.6704186528%

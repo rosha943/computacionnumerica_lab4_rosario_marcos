@@ -1,0 +1,14 @@
+serie,t,h,derivada,unidad
+lluvia,6,3,3.7000000000,mm/h
+lluvia,18,3,2.7166666667,mm/h
+lluvia,30,3,2.4833333333,mm/h
+lluvia,54,3,1.9333333333,mm/h
+lluvia,78,3,4.5000000000,mm/h
+lluvia,78,1,3.6000000000,mm/h
+caudal,1,1,2204.3900000000,(m3/s)/dia
+caudal,2,1,884.2250000000,(m3/s)/dia
+caudal,3,1,-975.4700000000,(m3/s)/dia
+caudal,4,1,-1398.2450000000,(m3/s)/dia
+caudal,5,1,-775.1500000000,(m3/s)/dia
+caudal,6,1,-377.9350000000,(m3/s)/dia
+caudal,7,1,-261.3600000000,(m3/s)/dia

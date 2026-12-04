@@ -1,7 +1,7 @@
 # Laboratorio 4: Sistema frontal de junio de 2023 en el Maule
 
-**Estudiante:** Marcos Hoces  
-**Sección:** 1
+**Integrantes:** Marcos Hoces y Rosario Torres
+**Sección:** 2
 
 ## Descripción
 
@@ -10,7 +10,7 @@ Se estudian registros de lluvia acumulada en Talca y caudal diario del río Maul
 ## Estructura
 
 ```text
-computacionnumerica_lab4_marcoshoces/
+computacionnumerica_lab4_marcoshocesrosariotorres/
 ├── README.md
 ├── informe.md
 ├── requirements.txt

@@ -1,7 +1,7 @@
 # Informe: Laboratorio 4
 
-**Estudiante:** Marcos Hoces  
-**Sección:** 1
+**Integrantes:** Marcos Hoces y Rosario Torres
+**Sección:** 2
 
 ## Datos y unidades
 

@@ -36,7 +36,7 @@ P=\{74.4,77.1,78.4,90.6,96.8\}\ \mathrm{mm}.
 | 51 | 90.6000 | 2.0667 | | | |
 | 54 | 96.8000 | | | | |
 
-Como los nodos no son equiespaciados, cada diferencia dividida se calcula con:
+Las diferencias de orden 4 son pequeñas frente a las de orden 1, lo que indica que un polinomio de grado 4 representa razonablemente los cinco nodos. Como los nodos no son equiespaciados, cada diferencia dividida se calcula con:
 
 \[
 f[x_i,\ldots,x_{i+k}]
@@ -154,6 +154,8 @@ P_3(t)=-329.9750t^3+824.8050t^2+1874.6800t+1072.9900
 }.
 \]
 
+El coeficiente cúbico negativo indica que el polinomio crece, alcanza un máximo y luego comienza a decrecer, comportamiento coherente con la crecida y el descenso observados.
+
 ### 2.2 Forma de Lagrange
 
 \[
@@ -267,6 +269,8 @@ V_h=4.5000\frac{\mathrm{mm}}{\mathrm{h}}
 \boxed{V_h=1044000.0000\ \mathrm{m^3/h}}.
 \]
 
+Ese volumen horario equivale a poco más de un millón de metros cúbicos cayendo sobre la comuna en una sola hora, lo que explica la magnitud de la escorrentía observada.
+
 ### 3.4 Tasa de variación del caudal
 
 Se usa \(h=1\) día:
@@ -349,6 +353,17 @@ I_{NC4}=30786.6120\ (\mathrm{m^3/s})\mathrm{día},
 \boxed{V_{NC4}=2659.9633\ \mathrm{Mm^3}}.
 \]
 
+La siguiente tabla reúne las cuatro estimaciones para compararlas en las mismas unidades:
+
+| Método | Integral \((\mathrm{m^3/s})\cdot\mathrm{día}\) | Volumen (Mm³) |
+|---|---:|---:|
+| Trapecio | 30697.3950 | 2652.2549 |
+| Simpson \(1/3\) | 30857.9767 | 2666.1292 |
+| Simpson \(3/8\) | 30858.9675 | 2666.2148 |
+| Newton-Cotes cerrado \(n=4\) | 30786.6120 | 2659.9633 |
+
+Las cuatro reglas coinciden dentro de \(13.9599\ \mathrm{Mm^3}\), es decir, menos del \(0.53\%\) del valor de Simpson \(1/3\). Esa cercanía es esperable porque todas integran los mismos 13 nodos; la diferencia proviene del orden del error de cada fórmula.
+
 ### 4.5 Exceso sobre el caudal base
 
 El volumen base sin temporal es:
@@ -420,6 +435,17 @@ Con el valor real:
 
 La diferencia para el 24 de junio es \(0.5100\ \mathrm{mm}\); el valor del 23 de junio no cambia.
 
+| Concepto | Valor | Unidad |
+|---|---:|---|
+| Lluvia acumulada en 4 días, \(P(96)\) | 155.8000 | mm |
+| Volumen total sobre Talca | 36145600.0000 | m³ |
+| Equivalente en piscinas olímpicas | 14458.2400 | piscinas |
+| Lluvia del 23 de junio | 54.6000 | mm |
+| Lluvia del 24 de junio, con \(P(48)\) estimado | 28.3100 | mm |
+| Lluvia del 24 de junio, con \(P(48)\) real | 27.8000 | mm |
+
+El volumen total es del orden de \(36.1\) millones de metros cúbicos, equivalente a más de catorce mil piscinas olímpicas; la diferencia de \(0.51\ \mathrm{mm}\) en \(P(48)\) cambia la lluvia del 24 de junio en esa misma cantidad.
+
 ### 5.3 Relación con la integral de la intensidad
 
 Como \(i(t)=P'(t)\), por el Teorema Fundamental del Cálculo:
@@ -433,3 +459,17 @@ La integral de la intensidad representa la lluvia acumulada total. La Pregunta 3
 ### 5.4 Método de integración más confiable
 
 El resultado más confiable es el de Simpson \(1/3\), \(2666.1292\ \mathrm{Mm^3}\), porque tiene error de orden \(h^4\) y usa bloques simétricos. Simpson \(3/8\) entrega un valor prácticamente igual, mientras que trapecio tiene orden \(h^2\). Sin embargo, la precisión real está limitada porque la tabla contiene caudales medios diarios y no mediciones instantáneas.
+
+## Prompts utilizados
+
+Se usó OpenCode (modelo Big Pickle) como apoyo para revisar la estructura, la redacción y la reproducibilidad del repositorio. Los cálculos fueron ejecutados con los cinco scripts y contrastados con los valores del informe; la IA no reemplazó la implementación de los métodos.
+
+| N° | Pregunta e inciso | Herramienta y modelo | Prompt (textual) | Qué usó de la respuesta | Cómo lo verificó |
+|---:|---|---|---|---|---|
+| 1 | Revisión general y entrega | OpenCode, Big Pickle | «Revisa si el repositorio cumple con la pauta del Laboratorio 4 y corrige lo que falte.» | Detección del nombre de repositorio incorrecto, de la falta de tabla de volúmenes y de la falta del apartado de prompts | Se contrastó cada punto con la pauta y se ejecutaron los cinco scripts. |
+| 2 | P1.2–P1.4 | OpenCode, Big Pickle | «Verifica el cálculo de P(48), el error estimado y el error real con los nodos 39, 42, 45, 51, 54 y 57.» | Confirmación de la forma regresiva y del término de error de orden 5 | `python src/p1_newton.py`: P(48) = 82.9100 mm, error estimado = 0.5000 mm y error real = −0.5100 mm. |
+| 3 | P2.2–P2.4 | OpenCode, Big Pickle | «Comprueba que Vandermonde y Lagrange coinciden en t = 2.5 y revisa las raíces de P3′(t).» | Verificación de 5758.8619 m³/s y de la raíz física t* = 2.4419 días | `python src/p2_vandermonde_lagrange.py`; se evaluó P3′ en la raíz y se comprobó que es aproximadamente cero. |
+| 4 | P4.1–P4.5 | OpenCode, Big Pickle | «Revisa las cuatro reglas de integración, la conversión de días a segundos y el porcentaje de Colbún.» | Confirmación de los factores \(h\) y de los cuatro volúmenes | `python src/p4_integracion.py`; los cuatro volúmenes y el porcentaje 154.6704 % se reprodujeron sin diferencias. |
+| 5 | P5.1–P5.2 | OpenCode, Big Pickle | «Verifica la conversión de mm a m³, las piscinas y la lluvia diaria del 23 y 24 de junio.» | Confirmación de 36 145 600 m³, 14 458.24 piscinas y de la diferencia de 0.5100 mm | `python src/p5_volumenes.py`; los valores coincidieron con los del informe. |
+
+**Límite detectado.** La primera versión del README usaba un nombre de repositorio con ambos apellidos (`computacionnumerica_lab4_marcoshocesrosariotorres`), pero la pauta exige `computacionnumerica_lab4_NOMBRE` con el primer nombre y el primer apellido de un estudiante. Se corrigió a `computacionnumerica_lab4_rosariotorres`. Además, se verificó que los cinco scripts reproducen los valores del informe con una diferencia menor que 0.01.

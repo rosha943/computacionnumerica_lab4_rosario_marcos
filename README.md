@@ -1,6 +1,6 @@
 # Laboratorio 4: Sistema frontal de junio de 2023 en el Maule
 
-**Integrantes:** Rosario Torres y Marcos Hoces
+**Integrantes:** Rosario Torres y Marcos Hoces  
 **Sección:** 2
 
 ## Descripción
@@ -10,7 +10,7 @@ Se estudian registros de lluvia acumulada en Talca y caudal diario del río Maul
 ## Estructura
 
 ```text
-computacionnumerica_lab4_rosariotorres/
+computacionnumerica_lab4_rosario_marcos/
 ├── README.md
 ├── informe.md
 ├── requirements.txt
@@ -59,6 +59,13 @@ Cada script muestra sus resultados y actualiza los archivos correspondientes en 
 `lluvia_talca.csv` contiene la lluvia acumulada en milímetros. El dato de `t = 48 h` se deja vacío porque corresponde al registro perdido; también se incluyen los datos adicionales de `t = 77 h` y `t = 79 h`.
 
 `caudal_maule.csv` contiene el caudal medio diario en metros cúbicos por segundo, con `t = 0` correspondiente al 22 de junio de 2023.
+
+## Distribución del trabajo
+
+| Integrante | Aporte principal |
+|---|---|
+| Marcos Hoces | Implementación de los cinco scripts, transcripción de los datos y primera versión del informe. |
+| Rosario Torres | Revisión de la pauta, corrección del README y de `requirements.txt`, tablas de volúmenes, apartado de prompts y verificación de que los scripts reproducen `results/`. |
 
 ## Herramientas de IA
 

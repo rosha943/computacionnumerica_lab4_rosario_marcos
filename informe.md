@@ -1,6 +1,6 @@
 # Informe: Laboratorio 4
 
-**Integrantes:** Marcos Hoces y Rosario Torres
+**Integrantes:** Rosario Torres y Marcos Hoces  
 **Sección:** 2
 
 ## Datos y unidades
@@ -460,6 +460,13 @@ La integral de la intensidad representa la lluvia acumulada total. La Pregunta 3
 
 El resultado más confiable es el de Simpson \(1/3\), \(2666.1292\ \mathrm{Mm^3}\), porque tiene error de orden \(h^4\) y usa bloques simétricos. Simpson \(3/8\) entrega un valor prácticamente igual, mientras que trapecio tiene orden \(h^2\). Sin embargo, la precisión real está limitada porque la tabla contiene caudales medios diarios y no mediciones instantáneas.
 
+## Trabajo en equipo
+
+| Integrante | Aporte principal |
+|---|---|
+| Marcos Hoces | Implementación de los cinco scripts, transcripción de los datos y primera versión del informe. |
+| Rosario Torres | Revisión de la pauta, corrección del README y de `requirements.txt`, tablas de volúmenes, apartado de prompts y verificación de que los scripts reproducen `results/`. |
+
 ## Prompts utilizados
 
 Se usó OpenCode (modelo Big Pickle) como apoyo para revisar la estructura, la redacción y la reproducibilidad del repositorio. Los cálculos fueron ejecutados con los cinco scripts y contrastados con los valores del informe; la IA no reemplazó la implementación de los métodos.
@@ -472,4 +479,4 @@ Se usó OpenCode (modelo Big Pickle) como apoyo para revisar la estructura, la r
 | 4 | P4.1–P4.5 | OpenCode, Big Pickle | «Revisa las cuatro reglas de integración, la conversión de días a segundos y el porcentaje de Colbún.» | Confirmación de los factores \(h\) y de los cuatro volúmenes | `python src/p4_integracion.py`; los cuatro volúmenes y el porcentaje 154.6704 % se reprodujeron sin diferencias. |
 | 5 | P5.1–P5.2 | OpenCode, Big Pickle | «Verifica la conversión de mm a m³, las piscinas y la lluvia diaria del 23 y 24 de junio.» | Confirmación de 36 145 600 m³, 14 458.24 piscinas y de la diferencia de 0.5100 mm | `python src/p5_volumenes.py`; los valores coincidieron con los del informe. |
 
-**Límite detectado.** La primera versión del README usaba un nombre de repositorio con ambos apellidos (`computacionnumerica_lab4_marcoshocesrosariotorres`), pero la pauta exige `computacionnumerica_lab4_NOMBRE` con el primer nombre y el primer apellido de un estudiante. Se corrigió a `computacionnumerica_lab4_rosariotorres`. Además, se verificó que los cinco scripts reproducen los valores del informe con una diferencia menor que 0.01.
+**Límite detectado.** El asistente no pudo ejecutar Python en su entorno inicial, de modo que no podía comprobar por sí mismo la reproducibilidad de los resultados. Por eso el equipo ejecutó los cinco scripts y verificó que los diez archivos de `results/` conservaran exactamente el mismo contenido (mismos hashes SHA-256). También se contrastaron el nombre del repositorio y la estructura contra la pauta antes de publicar.

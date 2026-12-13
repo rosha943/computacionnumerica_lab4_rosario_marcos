@@ -60,13 +60,6 @@ Cada script muestra sus resultados y actualiza los archivos correspondientes en 
 
 `caudal_maule.csv` contiene el caudal medio diario en metros cúbicos por segundo, con `t = 0` correspondiente al 22 de junio de 2023.
 
-## Distribución del trabajo
-
-| Integrante | Aporte principal |
-|---|---|
-| Marcos Hoces | Implementación de los cinco scripts, transcripción de los datos y primera versión del informe. |
-| Rosario Torres | Revisión de la pauta, corrección del README y de `requirements.txt`, tablas de volúmenes, apartado de prompts y verificación de que los scripts reproducen `results/`. |
-
 ## Herramientas de IA
 
 - **OpenCode (modelo Big Pickle):** revisión de la estructura del repositorio, la redacción del informe y los comandos de publicación. El detalle de los prompts y su verificación está en `informe.md`.
